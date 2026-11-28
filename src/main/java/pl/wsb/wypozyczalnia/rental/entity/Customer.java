@@ -2,10 +2,14 @@ package pl.wsb.wypozyczalnia.rental.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import pl.wsb.wypozyczalnia.account.domain.UserAccount;
 
 /** Dane kontaktowe klienta wypożyczalni. */
 @Entity
@@ -27,6 +31,10 @@ public class Customer {
 
     @Column(name = "phone", nullable = false, length = 20)
     private String phone;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_account_id", unique = true)
+    private UserAccount account;
 
     protected Customer() {
     }
@@ -56,5 +64,9 @@ public class Customer {
 
     public String getPhone() {
         return phone;
+    }
+
+    public UserAccount getAccount() {
+        return account;
     }
 }
