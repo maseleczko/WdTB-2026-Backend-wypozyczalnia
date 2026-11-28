@@ -2,12 +2,9 @@ package pl.wsb.wypozyczalnia.inventory.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
@@ -35,10 +32,6 @@ public class Tool {
 
     @Column(name = "technically_available", nullable = false)
     private boolean technicallyAvailable;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id")
-    private Category category;
 
     protected Tool() {
     }
@@ -74,9 +67,5 @@ public class Tool {
 
     public boolean isTechnicallyAvailable() {
         return technicallyAvailable;
-    }
-
-    public Category getCategory() {
-        return category;
     }
 }

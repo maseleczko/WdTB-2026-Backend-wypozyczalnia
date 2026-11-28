@@ -1,7 +1,6 @@
 package pl.wsb.wypozyczalnia.rental.entity;
 
 import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -13,6 +12,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import pl.wsb.wypozyczalnia.inventory.entity.Tool;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /** Egzemplarz narzędzia ujęty w wypożyczeniu razem ze stawką i datą zwrotu. */
@@ -32,8 +32,11 @@ public class RentalItem {
     @JoinColumn(name = "tool_id", nullable = false)
     private Tool tool;
 
-    @Embedded
-    private RentalRate rate;
+    @Column(name = "daily_rate_at_rental", nullable = false, precision = 10, scale = 2)
+    private BigDecimal dailyRateAtRental;
+
+    @Column(name = "rental_days", nullable = false)
+    private int rentalDays;
 
     @Column(name = "returned_date")
     private LocalDate returnedDate;
@@ -41,10 +44,12 @@ public class RentalItem {
     protected RentalItem() {
     }
 
-    public RentalItem(Rental rental, Tool tool, RentalRate rate, LocalDate returnedDate) {
+    public RentalItem(Rental rental, Tool tool, BigDecimal dailyRateAtRental, int rentalDays,
+                      LocalDate returnedDate) {
         this.rental = rental;
         this.tool = tool;
-        this.rate = rate;
+        this.dailyRateAtRental = dailyRateAtRental;
+        this.rentalDays = rentalDays;
         this.returnedDate = returnedDate;
     }
 
@@ -60,8 +65,12 @@ public class RentalItem {
         return tool;
     }
 
-    public RentalRate getRate() {
-        return rate;
+    public BigDecimal getDailyRateAtRental() {
+        return dailyRateAtRental;
+    }
+
+    public int getRentalDays() {
+        return rentalDays;
     }
 
     public LocalDate getReturnedDate() {
