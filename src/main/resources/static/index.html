@@ -59,6 +59,13 @@
       <li><b>LAB 02:</b> Dodano trzy encje JPA bez relacji: <code>Tool</code>, <code>Customer</code> i <code>Rental</code>, tabele <code>tool</code>, <code>customer</code> i <code>rental</code> oraz po trzy przykładowe rekordy. Kwoty przechowujemy jako <code>BigDecimal</code>. Włączono reguły LAB 02 w <code>pom.xml</code>.</li>
       <li><b>LAB 03 (zakres na 3):</b> Dodano wymaganą relację wiele-do-jednego <code>Rental → Customer</code> i klucz obcy <code>rental.customer_id</code>. Każde wypożyczenie wskazuje klienta; klient nr 1 ma dwa wypożyczenia.</li>
       <li><b>LAB 04</b> · Dodaliśmy pozycje wypożyczeń, cztery repozytoria JPA oraz testy dwóch zapytań: o historię wypożyczeń klienta i o klientów z terminem zwrotu w wybranym okresie.</li>
+      <li>
+        <b>LAB 05</b> · Dodaliśmy warstwę serwisową oraz kontroler REST
+        umożliwiający pobieranie listy klientów (GET) i dodawanie
+        nowych klientów (POST). Wprowadziliśmy obiekty DTO,
+        walidację danych wejściowych oraz obsługę kodów odpowiedzi HTTP.
+        Działanie endpointów sprawdziliśmy w Swagger UI.
+      </li>
     </ul>
     <p class="muted">Zespół liczy dwie osoby. Dodatkowy wpis w bazie to jawnie oznaczone konto techniczne, które nie reprezentuje trzeciego autora. Według informacji zespołu dwuosobowy skład uzgodniono z prowadzącym.</p>
   </section>
