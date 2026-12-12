@@ -1,4 +1,5 @@
 package pl.wsb.wypozyczalnia.rental.application;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.wsb.wypozyczalnia.rental.dto.CreateCustomerRequest;
@@ -7,6 +8,8 @@ import pl.wsb.wypozyczalnia.rental.entity.Customer;
 import pl.wsb.wypozyczalnia.rental.repository.CustomerRepository;
 
 import java.util.List;
+import java.util.Optional;
+
 @Service
 public class CustomerService {
 
@@ -23,6 +26,13 @@ public class CustomerService {
                 .map(CustomerResponse::from)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public Optional<CustomerResponse> getCustomerById(Long id) {
+        return customerRepository.findById(id)
+                .map(CustomerResponse::from);
+    }
+
     @Transactional
     public CustomerResponse createCustomer(CreateCustomerRequest request) {
 
@@ -38,4 +48,3 @@ public class CustomerService {
         return CustomerResponse.from(savedCustomer);
     }
 }
-
